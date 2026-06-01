@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ブックマークレット・ギャラリー</title>
+  <meta name="description" content="ドラッグ&ドロップで即インストールできる便利なブックマークレット集。拡張機能不要・全ブラウザ対応。">
+  <meta property="og:title" content="ブックマークレット・ギャラリー">
+  <meta property="og:description" content="ドラッグ&ドロップで即インストールできる便利なブックマークレット集。">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__kicker">
+        <span class="ribbon">BOOKMARKLETS</span>
+        <span class="masthead__lang">日本語 / <a href="README.en.md">EN</a></span>
+      </div>
+      <h1 class="masthead__title">ブックマークレット<br><span class="masthead__title-accent">ギャラリー</span></h1>
+      <p class="masthead__lead">ボタンを<wbr><strong>ブックマークバーへ<wbr>ドラッグするだけ</strong>。<wbr>拡張機能の<wbr>審査も<wbr>インストールも<wbr>不要で、<wbr>全ブラウザで<wbr>そのまま<wbr>動く<wbr>便利ツールを<wbr>集めました。<wbr>気が向いたら、<wbr>ここは<wbr>増えていきます。</p>
+      <div class="masthead__meta">
+        <span class="tally"><b id="totalCount">0</b> tools</span>
+        <span class="tally tally--muted">no&nbsp;build · static · MIT</span>
+      </div>
+
+      <details class="howto">
+        <summary>使い方とインストール時の注意 <span class="howto__chev">＋</span></summary>
+        <div class="howto__body">
+          <ol>
+            <li>各カードの <span class="chip-inline">⇢ ドラッグで追加</span> をブックマークバーへ<strong>ドラッグ&ドロップ</strong>。</li>
+            <li>任意のページでそのブックマークを押すと機能が実行されます。</li>
+          </ol>
+          <ul class="howto__notes">
+            <li><b>Firefox 98+</b>：ドラッグ時に確認ダイアログが出ます（仕様）。そのまま追加でOK。</li>
+            <li><b>スマホ</b>：ドラッグ不可。<span class="chip-inline">コードをコピー</span> → ブックマークを作りURL欄に貼り付け。</li>
+            <li><span class="badge badge--ext">外部依存</span> 付きは GitHub / X など CSP の厳しいサイトで動かない場合があります。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <nav class="toolbar" id="toolbar">
+    <div class="toolbar__inner">
+      <input type="search" id="search" class="toolbar__search" placeholder="検索（名前・説明・タグ・id）…" autocomplete="off" aria-label="ブックマークレットを検索">
+      <div class="toolbar__filters" id="filters" role="tablist"></div>
+      <span class="toolbar__count" id="filterCount"></span>
+    </div>
+  </nav>
+
+  <main id="gallery" class="gallery"></main>
+
+  <p class="empty" id="empty" hidden>該当するブックマークレットがありません。</p>
+
+  <footer class="footsy">
+    <p class="footsy__grow">🌱 このギャラリーは日々アイデアを追加して育てていきます。バックログは <a href="docs/spec.md">docs/spec.md</a> に。</p>
+    <p class="footsy__fine">素のHTML/CSS/JS・ビルドレス。定義は <code>bookmarklets.js</code> に1オブジェクト足すだけ。— MIT License</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="bookmarklets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

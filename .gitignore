@@ -1,0 +1,10 @@
+# Claude Code local settings / project memory
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Node (only used for local verification, never committed)
+node_modules/
