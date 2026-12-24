@@ -110,7 +110,7 @@ window.BOOKMARKLETS = [
     id: 'unlock-copy',
     category: 'ブラウジング効率化',
     name: 'コピー＆右クリック解除',
-    description: '選択禁止・右クリック禁止・コピー禁止のサイトを解除。',
+    description: 'サイトの選択禁止・右クリック禁止・コピー禁止を解除。',
     tags: ['copy'],
     difficulty: '中',
     status: 'stable',
@@ -164,7 +164,7 @@ window.BOOKMARKLETS = [
     id: 'read-aloud',
     category: 'リサーチ',
     name: '選択テキスト読み上げ',
-    description: '選択した文章をブラウザ内蔵の音声で読み上げる（外部依存なし）。',
+    description: '選択した文章をブラウザ内蔵の音声で読み上げる（外部サービスは使わない）。',
     tags: ['tts', 'a11y'],
     difficulty: '中',
     status: 'stable',
@@ -178,7 +178,7 @@ window.BOOKMARKLETS = [
     tags: ['seo', 'dev'],
     difficulty: '中',
     status: 'stable',
-    run: () => { const g = p => { const m = document.querySelector('meta[property="' + p + '"]') || document.querySelector('meta[name="' + p + '"]'); return m ? m.content : ''; }; const t = g('og:title') || document.title, d = g('og:description'), i = g('og:image'), u = g('og:url') || location.href; const w = window.open('', '_blank', 'width=440,height=560'); w.document.write('<title>OGP Preview</title><body style="font:14px sans-serif;margin:0;background:#eee"><div style="max-width:400px;margin:16px auto;background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden">' + (i ? '<img src="' + i + '" style="width:100%;display:block">' : '') + '<div style="padding:14px"><div style="color:#888;font-size:12px">' + u + '</div><div style="font-weight:700;margin:4px 0">' + t + '</div><div style="color:#555">' + d + '</div></div></div>'); w.document.close(); }
+    run: () => { const e = s => s.replace(/[&<>"]/g, c => '&#' + c.charCodeAt() + ';'); const g = p => { const m = document.querySelector('meta[property="' + p + '"]') || document.querySelector('meta[name="' + p + '"]'); return m ? m.content : ''; }; const t = e(g('og:title') || document.title), d = e(g('og:description')), i = e(g('og:image')), u = e(g('og:url') || location.href); const w = window.open('', '_blank', 'width=440,height=560'); w.document.write('<title>OGP Preview</title><body style="font:14px sans-serif;margin:0;background:#eee"><div style="max-width:400px;margin:16px auto;background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden">' + (i ? '<img src="' + i + '" style="width:100%;display:block">' : '') + '<div style="padding:14px"><div style="color:#888;font-size:12px">' + u + '</div><div style="font-weight:700;margin:4px 0">' + t + '</div><div style="color:#555">' + d + '</div></div></div>'); w.document.close(); }
   },
   {
     id: 'regex-highlight',
@@ -196,7 +196,7 @@ window.BOOKMARKLETS = [
     id: 'open-on-mobile-qr',
     category: 'ユーティリティ',
     name: '今見ているページをスマホで開く（QR）',
-    description: '現在URLのQRコードを別ウィンドウで生成し、スマホへ送る。',
+    description: '現在URLのQRコードを別ウィンドウで生成し、スマホへ送る。URLは、QRを作る外部サイト（qrserver.com）に渡る。',
     tags: ['qr', 'mobile'],
     apiDependent: true,
     difficulty: '易',
@@ -287,11 +287,13 @@ window.BOOKMARKLETS = [
     id: 'share-scroll',
     category: 'ユーティリティ',
     name: 'スクロール位置を共有',
-    description: '現在のスクロール位置を #bm-scroll= 付きURLにしてコピー。',
+    description: '選んだ文（選んでいないときは、いま見ている所の見出し）が開くURLをコピー。送った相手も、そこから読める。',
     tags: ['share'],
-    difficulty: '易',
+    difficulty: '中',
     status: 'stable',
-    run: () => { const y = Math.round(window.scrollY || window.pageYOffset || 0); const u = location.origin + location.pathname + location.search + '#bm-scroll=' + y; const done = () => alert('スクロール位置付きURLをコピー:\n' + u); if (navigator.clipboard) { navigator.clipboard.writeText(u).then(done, () => prompt('コピー', u)); } else { prompt('コピー', u); } }
+    // 語の途中から始まる文は、開いた側のブラウザが見つけられない。語の切れ目まで広げ、ページの中で最初に出てくる文かを確かめてから使う。
+    // '%2D' とつなげて書くと、ブックマークから動かすときに '-' へ戻るので、2 つに分けてある
+    run: () => { const S = getSelection(), picked = String(S).trim(), y = e => e.getBoundingClientRect().top; const no = why => alert('この場所を指すURLは作れませんでした。\n' + why + '選んでから、もう一度押してください。'); const r = picked ? S.getRangeAt(0).cloneRange() : document.createRange(); let id = '', name, tries; if (picked) { const word = (n, i) => n.data && new Intl.Segmenter(undefined, { granularity: 'word' }).segment(n.data).containing(i); const a = word(r.startContainer, r.startOffset), z = word(r.endContainer, r.endOffset - 1); if (a) r.setStart(r.startContainer, a.index); if (z) r.setEnd(r.endContainer, z.index + z.segment.length); S.removeAllRanges(); S.addRange(r); const t = String(S).trim().split(/\s*[\n\t]\s*/)[0]; name = (/^.{15,}?([。！？]|[.!?](?= ))/.exec(t) || [t])[0]; tries = [name]; } else { const hs = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(h => { if (!h.getClientRects().length || !h.innerText.trim() || y(h) > innerHeight) return false; for (let e = h; e; e = e.parentElement) if (/fixed|sticky/.test(getComputedStyle(e).position)) return false; return true; }).sort((a, b) => y(a) - y(b)); const h = hs.filter(h => y(h) < innerHeight / 3).pop() || hs[0]; if (!h) { no('近くに、目印にできる見出しがありません。伝えたい文を'); return; } r.selectNodeContents(h); name = h.innerText.replace(/\s+/g, ' ').trim(); const w = document.createTreeWalker(h, 4), ts = []; while (w.nextNode()) ts.push(w.currentNode.data.trim()); tries = [name, ts.sort((a, b) => b.length - a.length)[0]]; const e = !/^#[!/]/.test(location.hash) && [h.closest('[id]'), h.querySelector('[id]')].find(e => e && document.getElementById(e.id) === e && Math.abs(y(e) - y(h)) < 200); if (e) id = e.id; } let hit; if (!id) { const back = []; for (let e = r.startContainer; e; e = e.parentNode) if (e.scrollTo) back.push([e, e.scrollTop]); hit = tries.find(t => { S.collapse(document.body, 0); return window.find(t) && r.comparePoint(S.anchorNode, S.anchorOffset) === 0; }); S.removeAllRanges(); if (picked) S.addRange(r); back.forEach(([e, top]) => e.scrollTo({ top, behavior: 'instant' })); if (!hit) { no('同じ言葉が、ページの前のほうにもあるときなどに起きます。別の文を'); return; } } const u = location.href.split('#')[0] + (id ? '#' + encodeURIComponent(id) : (location.hash || '#') + ':~:text=' + encodeURIComponent(hit).replace(/-/g, '%' + '2D')); const q = (picked ? '選んだ文' : '見出し') + '「' + name.slice(0, 30) + (name.length > 30 ? '…' : '') + '」の所が開くURL'; const ask = () => prompt(q + 'です。コピーしてください。', u); if (navigator.clipboard) { navigator.clipboard.writeText(u).then(() => alert(q + 'をコピーしました。' + (id ? '' : '\nページの作りによっては、先頭が開くことがあります。送る前に、新しいタブで開いて確かめてください。') + (picked ? '' : '\nもっと細かく伝えたいときは、文を選んでから押してください。')), ask); } else { ask(); } }
   },
   {
     id: 'page-weight',

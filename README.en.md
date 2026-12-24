@@ -73,19 +73,19 @@ From well-known modern classics to original "nice to have" ideas — mostly buil
 | Open on Phone (QR) | Generate a QR code of the current URL to send to your phone |
 | Kill Fixed Bars | Hide sticky/fixed headers and footers that follow scrolling |
 | X-Ray Mode | Outline every element to reveal layout issues |
-| List All Images | Show page images in a grid and download in bulk |
+| List All Images | Show page images in a grid; click one to open it at full size in a new tab |
 | Disable All CSS | Strip styles to inspect raw HTML |
 | Heading Outline | Show the `h1`–`h6` tree to grasp page structure |
 | Flag Images Without alt | Red-outline images missing `alt` (a11y check) |
 | Contrast Checker | Show the WCAG contrast ratio of a selected element |
 | Fill Dummy Form Data | Bulk-fill name/email/tel fields with dummy values |
-| Share Scroll Position | Encode the current scroll position into a shareable URL |
+| Share Scroll Position | Copy a URL that opens at the selected text, or at the nearest heading |
 | Page Weight & DOM Count | Show resource count / transfer size / DOM node count |
 
 ## 🚀 Usage
 
-1. Open the gallery site at <https://bookmarklet-kit.riumu.net>
-2. **Drag & drop** the bookmarklet button onto your bookmarks bar
+1. Open the gallery site at <https://bookmarklet-kit.riumu.net> (the page is in Japanese; its cards are in the same order as the tables above)
+2. **Drag & drop** the red button ("ドラッグで追加" = drag to add) onto your bookmarks bar
 3. Press the bookmark on any page to run it
 
 > ⚠️ Clicking the button does nothing. **Drag** it to your bookmarks to install.
@@ -93,8 +93,8 @@ From well-known modern classics to original "nice to have" ideas — mostly buil
 ### Install notes
 
 - **Firefox 98+**: dragging a `javascript:` link shows a confirmation dialog (by design). Just confirm to add it.
-- **Mobile (iOS / Android)**: dragging isn't possible — use each card's "Copy code", create a bookmark, and paste it into the URL field.
-- **Some sites won't run it**: items tagged "external" may be blocked on strict-CSP sites like GitHub or X.
+- **Mobile (iOS / Android)**: dragging isn't possible — use each card's "コードをコピー" (copy code), create a bookmark, and paste it into the URL field. In Chrome for Android, tapping it in the bookmarks list does nothing: open the page you want, type the bookmark's name in the address bar, and tap the suggestion.
+- **Some sites won't run it**: items marked "外部サービス" (external service) may be blocked on strict-CSP sites like GitHub or X.
 
 ## 🌱 Continuously Growing
 

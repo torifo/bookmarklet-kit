@@ -4,66 +4,90 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ブックマークレット・ギャラリー</title>
-  <meta name="description" content="ドラッグ&ドロップで即インストールできる便利なブックマークレット集。拡張機能不要・全ブラウザ対応。">
-  <meta property="og:title" content="ブックマークレット・ギャラリー">
-  <meta property="og:description" content="ドラッグ&ドロップで即インストールできる便利なブックマークレット集。">
+  <meta name="description" content="押すと、見ているページで動くブックマーク（ブックマークレット）を集めたギャラリー。ドラッグするか、コードを貼り付けるだけで登録できます。拡張機能を入れなくても、どのブラウザでも使えます。">
+  <meta name="theme-color" content="#f3ede1">
+  <link rel="canonical" href="https://bookmarklet-kit.riumu.net/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f3ede1'/%3E%3Cpath d='M9 3h14v25l-7-6-7 6z' fill='%23d5421e'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bookmarklet-kit.riumu.net/">
+  <meta property="og:title" content="ブックマークレット・ギャラリー">
+  <meta property="og:description" content="押すと、見ているページで動くブックマーク。ドラッグするか、コードを貼り付けるだけで登録できます。">
+  <meta property="og:image" content="https://bookmarklet-kit.riumu.net/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ブックマークレット・ギャラリー">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- media="print" で読み始めるのは、字体の返事が遅いときに頁が白いまま待たないため -->
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">本文へ</a>
   <div class="grain" aria-hidden="true"></div>
 
-  <header class="masthead">
-    <div class="masthead__inner">
-      <div class="masthead__kicker">
-        <span class="ribbon">BOOKMARKLETS</span>
-        <span class="masthead__lang">日本語 / <a href="README.en.md">EN</a></span>
-      </div>
-      <h1 class="masthead__title">ブックマークレット<br><span class="masthead__title-accent">ギャラリー</span></h1>
-      <p class="masthead__lead">ボタンを<wbr><strong>ブックマークバーへ<wbr>ドラッグするだけ</strong>。<wbr>拡張機能の<wbr>審査も<wbr>インストールも<wbr>不要で、<wbr>全ブラウザで<wbr>そのまま<wbr>動く<wbr>便利ツールを<wbr>集めました。<wbr>気が向いたら、<wbr>ここは<wbr>増えていきます。</p>
-      <div class="masthead__meta">
-        <span class="tally"><b id="totalCount">0</b> tools</span>
-        <span class="tally tally--muted">no&nbsp;build · static · MIT</span>
-      </div>
-
-      <details class="howto">
-        <summary>使い方とインストール時の注意 <span class="howto__chev">＋</span></summary>
-        <div class="howto__body">
-          <ol>
-            <li>各カードの <span class="chip-inline">⇢ ドラッグで追加</span> をブックマークバーへ<strong>ドラッグ&ドロップ</strong>。</li>
-            <li>任意のページでそのブックマークを押すと機能が実行されます。</li>
-          </ol>
-          <ul class="howto__notes">
-            <li><b>Firefox 98+</b>：ドラッグ時に確認ダイアログが出ます（仕様）。そのまま追加でOK。</li>
-            <li><b>スマホ</b>：ドラッグ不可。<span class="chip-inline">コードをコピー</span> → ブックマークを作りURL欄に貼り付け。</li>
-            <li><span class="badge badge--ext">外部依存</span> 付きは GitHub / X など CSP の厳しいサイトで動かない場合があります。</li>
-          </ul>
-        </div>
-      </details>
-    </div>
+  <header class="topbar">
+    <span class="ribbon">BOOKMARKLETS</span>
+    <a class="topbar__lang" lang="en" href="https://github.com/torifo/bookmarklet-kit/blob/main/README.en.md">English README</a>
   </header>
 
-  <nav class="toolbar" id="toolbar">
-    <div class="toolbar__inner">
-      <input type="search" id="search" class="toolbar__search" placeholder="検索（名前・説明・タグ・id）…" autocomplete="off" aria-label="ブックマークレットを検索">
-      <div class="toolbar__filters" id="filters" role="tablist"></div>
-      <span class="toolbar__count" id="filterCount"></span>
+  <main id="main">
+    <div class="masthead">
+      <div class="masthead__inner">
+        <h1 class="masthead__title">ブックマークレット<br><span class="masthead__title-accent">ギャラリー</span></h1>
+        <p class="masthead__lead">ブックマークレットは、押すと、見ているページで動くブックマークです。<span class="only-drag">ボタンを<strong>ブックマークバーへドラッグするだけ</strong>。</span><span class="only-copy">コードをコピーして、<strong>ブックマークの URL に貼るだけ</strong>。</span>拡張機能を入れなくても、どのブラウザでもそのまま動く便利ツールを集めました。気が向いたら、ここは増えていきます。</p>
+        <div class="masthead__meta">
+          <span class="tally" id="tally" hidden><b id="totalCount"></b> 個のツール</span>
+          <span class="tally tally--muted">無料・MIT ライセンス</span>
+        </div>
+
+        <details class="howto">
+          <summary>登録のしかたと、動かないとき<span class="icon icon--plus"></span></summary>
+          <div class="howto__body">
+            <ol class="only-drag">
+              <li>使いたいツールの<span class="chip-inline">ドラッグで追加</span>を、ブックマークバーまで<strong>ドラッグ</strong>して放します。バーが出ていないときは、Ctrl＋Shift＋B（Mac は ⌘＋Shift＋B）で出せます。</li>
+              <li>使いたいページを開いて、登録したブックマークを押すと動きます。</li>
+            </ol>
+            <ol class="only-copy">
+              <li>使いたいツールの<span class="chip-inline">コードをコピー</span>を押します。</li>
+              <li>このページをブックマークに追加します。</li>
+              <li>ブックマークの一覧から、いま追加したものの編集を開きます。名前を付け替え、URL を消して、コピーしたコードを貼り付けます。</li>
+              <li>使いたいページを開いて動かします。Android の Chrome では、アドレス欄に付けた名前を入れて、出てきた候補を押します。iPhone では、ブックマークの一覧から押します。</li>
+            </ol>
+            <ul class="howto__notes">
+              <li class="only-drag"><b>Firefox</b>：ドラッグすると確認の窓が出ます。そのまま追加してください。</li>
+              <li><span class="badge">外部サービス</span>の印：DeepL など、よそのサービスを開くツールです。選んだ文や、見ているページの URL が、そのサービスに送られます。GitHub や X のように守りの固いサイトでは、動かないことがあります。</li>
+              <li><b>コードの難しさ</b>：中身を自分用に書き換えるときの目安です。使うときは、どれも押すだけです。</li>
+            </ul>
+          </div>
+        </details>
+      </div>
     </div>
-  </nav>
 
-  <main id="gallery" class="gallery"></main>
+    <div class="toolbar" id="toolbar" role="search" hidden>
+      <div class="toolbar__inner">
+        <input type="search" id="search" class="toolbar__search" placeholder="名前や目的で探す" autocomplete="off" enterkeyhint="search" aria-label="ツールを探す">
+        <div class="toolbar__filters" id="filters" role="group" aria-label="絞り込み"></div>
+        <span class="toolbar__count" id="filterCount" role="status"></span>
+      </div>
+    </div>
 
-  <p class="empty" id="empty" hidden>該当するブックマークレットがありません。</p>
+    <div class="gallery" id="gallery">
+      <p class="empty">一覧を読み込んでいます。しばらく待っても出ないときは、通信を確かめて、このページを開き直してください。</p>
+    </div>
+    <div class="empty" id="empty" hidden>
+      <p id="emptyText"></p>
+      <button class="btn" id="emptyBtn" type="button"></button>
+    </div>
+  </main>
 
   <footer class="footsy">
-    <p class="footsy__grow">🌱 このギャラリーは日々アイデアを追加して育てていきます。バックログは <a href="docs/spec.md">docs/spec.md</a> に。</p>
-    <p class="footsy__fine">素のHTML/CSS/JS・ビルドレス。定義は <code>bookmarklets.js</code> に1オブジェクト足すだけ。— MIT License</p>
+    <p class="footsy__grow"><span class="icon icon--sprout"></span><span>思いついた道具を日々足して、育てているギャラリーです。次に足したいものは、<a href="https://github.com/torifo/bookmarklet-kit/blob/main/docs/spec.md#アイデアプール継続追加バックログ">アイデアの一覧</a>にあります。</span></p>
+    <p class="footsy__fine">素の HTML・CSS・JavaScript だけで動いています。<code>bookmarklets.js</code> に 1 つ書き足すと、カードが 1 枚増えます。MIT ライセンス。</p>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script src="bookmarklets.js"></script>
   <script src="app.js"></script>
